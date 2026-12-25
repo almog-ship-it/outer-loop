@@ -1,0 +1,5 @@
+import {createRequire} from 'module'; import fs from 'fs'; const {chromium}=createRequire(import.meta.url)('playwright');
+const b=await chromium.launch({channel:'chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}); const p=await b.newPage({viewport:{width:1024,height:1024}}); p.on('pageerror',e=>console.log(e.stack));
+await p.goto('http://localhost:8123/app/index.html?test=1&q=high'); await p.waitForFunction(()=>document.title=='ready',null,{timeout:60000});
+const d=await p.evaluate(()=>{save.paint.kestrel=1;showCar();document.getElementById('menu').hidden=true;const c=show().car;c.root.rotation.y=.62;c.lights(.8,.2);for(const w of c.wheels)if(w.front)w.steer.rotation.y=.4;camera.clearViewOffset();camera.fov=30;camera.aspect=1;camera.position.set(0,2.3,10.2);camera.lookAt(0,.45,0);camera.updateProjectionMatrix();pipe.render(.01);return renderer.domElement.toDataURL('image/png')});
+fs.writeFileSync('/tmp/icon_raw.png',Buffer.from(d.split(',')[1],'base64')); await b.close();

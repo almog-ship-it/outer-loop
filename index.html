@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Outer Loop</title>
+<meta name="claude:search" content="Outer Loop is an original 3D arcade street racing game. Pick a car, paint and upgrade it, then race rivals or your own ghost on a sunset harbour, a mountain pass and a rainy night district. Keyboard or gamepad, drifting, nitro, lap records. A racing game, car game, driving game for Mac and desktop.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="Outer Loop game view"></canvas>
+
+<div id="hud" hidden>
+  <div class="h-pos"><b id="pos">1</b><span id="posOf">/6</span><div id="lap">Lap 1 of 3</div></div>
+  <ol id="board"></ol>
+  <div class="h-time"><b id="time">0:00.00</b><div id="last"></div><div id="loot" hidden><i></i><span id="lootN">0</span></div></div>
+  <canvas id="map" width="360" height="360"></canvas>
+  <div class="h-speed">
+    <svg viewBox="0 0 300 200" aria-hidden="true"><path id="arcBg" class="arc bg"/><path id="arcRed" class="arc red"/><path id="arc" class="arc"/><g id="ticks"></g></svg>
+    <b id="speed">0</b><span id="unit">km/h</span><i id="gear">1</i>
+    <div class="nitro"><i id="nitro"></i><em>Nitro <kbd>Shift</kbd></em></div>
+  </div>
+  <div id="perks"><span id="pGas" hidden>Extra gas</span><span id="pGuard" hidden>Guard</span></div>
+  <div id="msg" role="status"></div><div id="drift"></div><div id="wrong">Wrong way</div>
+</div>
+
+<div id="menu" hidden>
+  <header><h1>Outer Loop</h1>
+    <nav role="tablist"><button data-tab="race" class="on">Race</button><button data-tab="garage">Garage</button><button data-tab="settings">Settings</button></nav>
+    <div class="cash"><b id="credits">0</b> credits</div></header>
+  <section data-page="race" class="left">
+    <div id="tracks"></div>
+    <div class="row"><div class="seg" id="mode"><button data-v="race">Race</button><button data-v="trial">Time trial</button></div><div class="seg" id="diff"><button data-v="0">Easy</button><button data-v="1">Medium</button><button data-v="2">Hard</button></div></div>
+  </section>
+  <section data-page="garage" class="left" hidden>
+    <h2>Upgrades</h2><div id="ups"></div><h2>Paint</h2><div id="paints"></div>
+  </section>
+  <section data-page="settings" class="left" hidden>
+    <h2>Settings</h2>
+    <label>Graphics <span class="seg" id="quality"><button data-v="auto">Auto</button><button data-v="low">Low</button><button data-v="medium">Medium</button><button data-v="high">High</button><button data-v="ultra">Ultra</button></span></label>
+    <label>Speed in <span class="seg" id="units"><button data-v="kmh">km/h</button><button data-v="mph">mph</button></span></label>
+    <label>Pickups and hazards <span class="seg" id="items"><button data-v="on">On</button><button data-v="off">Off</button></span></label>
+    <label for="volFx">Effects volume <input type="range" id="volFx" min="0" max="1" step=".05"></label>
+    <label for="volMusic">Music volume <input type="range" id="volMusic" min="0" max="1" step=".05"></label>
+    <h2>Controls</h2>
+    <dl><dt>Steer</dt><dd><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd></dd><dt>Accelerate, brake</dt><dd><kbd>↑</kbd><kbd>↓</kbd> or <kbd>W</kbd><kbd>S</kbd></dd><dt>Handbrake (drift)</dt><dd><kbd>Space</kbd></dd><dt>Nitro (extra gas)</dt><dd><kbd>Shift</kbd> or <kbd>N</kbd></dd><dt>Camera, look back</dt><dd><kbd>C</kbd> <kbd>B</kbd></dd><dt>Reset car, pause</dt><dd><kbd>R</kbd> <kbd>Esc</kbd></dd></dl>
+    <p>Game controllers work too: triggers to drive, A for the handbrake, B or right bumper for nitro.</p>
+  </section>
+  <div class="car"><button id="prev" aria-label="Previous car">‹</button><div><h2 id="carName"></h2><p id="carKind"></p><div id="stats"></div></div><button id="next" aria-label="Next car">›</button></div>
+  <button id="go" class="big">Start race</button>
+  <div class="corner"><button id="full">Full screen</button><button id="exit" hidden>Quit</button></div>
+</div>
+
+<div id="pause" class="sheet" hidden><div><h2>Paused</h2><button id="resume" class="big">Resume</button><button id="restart">Restart race</button><button id="quit">Back to menu</button></div></div>
+<div id="result" class="sheet end" hidden><div><h2 id="rTitle"></h2><table><tbody id="rows"></tbody></table><p id="prize"></p><div class="row"><button id="again">Race again</button><button id="home" class="big">Continue</button></div></div></div>
+<div id="load"><h1>Outer Loop</h1><p id="loadText">Starting up</p><div class="bar"><i id="loadBar"></i></div></div>
+<script type="module" src="js/main.js"></script>
+</body></html>

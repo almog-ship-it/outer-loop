@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+# made by build/bundle.sh
+app/game.js
+app/index.html
+app/style.css
+app/fonts.css

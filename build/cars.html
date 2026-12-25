@@ -1,0 +1,11 @@
+<!doctype html><body style="margin:0;background:#888"><script type="importmap">{"imports":{"three":"/build/node_modules/three/build/three.module.js","three/addons/":"/build/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import {createCar,PAINTS} from '/js/car.js'; import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const q=new URLSearchParams(location.search), W=1500,H=1000; const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(W,H); document.body.append(r.domElement); r.toneMapping=THREE.ACESFilmicToneMapping; r.setScissorTest(true);
+const s=new THREE.Scene(); s.background=new THREE.Color(0x6f7680); s.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.02).texture;
+const f=new THREE.Mesh(new THREE.PlaneGeometry(50,50),new THREE.MeshStandardMaterial({color:0x555555})); f.rotation.x=-Math.PI/2; s.add(f); const d=new THREE.DirectionalLight(0xffffff,2); d.position.set(3,6,4); s.add(d);
+const ids=q.get('id')?q.get('id').split(','):['gt','hatch','muscle','wedge']; const cam=new THREE.PerspectiveCamera(26,1,.1,100);
+const views=q.get('v')=='b'?[[-4,1.9,-6.5]]:[[4.4,1.5,6.2]]; const R=2,C=2;
+ids.forEach((id,i)=>{const c=createCar(id,PAINTS[[0,7,3,2][i]][1]); s.add(c.root); views.forEach((v)=>{const w=W/C,h=H/R,j=i%2;i=i>>1; r.setViewport(j*w,H-(i+1)*h,w,h); r.setScissor(j*w,H-(i+1)*h,w,h); cam.aspect=w/h; cam.fov=26; cam.updateProjectionMatrix(); cam.position.set(...v); cam.lookAt(0,.62,0); r.render(s,cam)}); s.remove(c.root)});
+document.title='done';
+</script>

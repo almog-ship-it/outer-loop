@@ -1,0 +1,15 @@
+{
+  "name": "outer-loop-build",
+  "version": "1.0.0",
+  "description": "Build tools and checks for Outer Loop",
+  "dependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2",
+    "three": "^0.180.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "playwright": "^1.56.0"
+  }
+}

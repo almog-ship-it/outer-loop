@@ -1,0 +1,11 @@
+import {createRequire} from 'module'; import http from 'http'; import fs from 'fs'; import path from 'path'; const {chromium}=createRequire(import.meta.url)('playwright');
+const [,,track=0,mode='menu',out='/tmp/p',w=1440,h=900,times='6,14,30']=process.argv; const b=await chromium.launch({channel:'chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const p=await b.newPage({viewport:{width:+w,height:+h}}); const NM=new URL('./node_modules/three/',import.meta.url).pathname; 
+await p.route('https://cdn.jsdelivr.net/npm/three@0.180.0/**',r=>{const f=NM+new URL(r.request().url()).pathname.split('three@0.180.0/')[1];r.fulfill({body:fs.readFileSync(f),contentType:'text/javascript'})});
+p.on('console',m=>['error','warning'].includes(m.type())&&!/GPU stall/.test(m.text())&&console.log(m.text().slice(0,1800))); p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,900)));
+await p.goto('http://localhost:8123/index.html?test=1&q='+(process.env.Q||'medium')); await p.waitForFunction(()=>document.title=='ready',null,{timeout:60000});
+if(mode=='menu'){await p.evaluate(()=>{for(let i=0;i<3;i++)frame(.05)}); await p.waitForTimeout(700); await p.screenshot({path:out+'_race.png'}); for(const t of ['garage','settings']){await p.click(`[data-tab=${t}]`); if(t=='garage'){await p.evaluate(()=>{cycle(1);frame(.05);frame(.5)})} await p.screenshot({path:out+'_'+t+'.png'})}}
+else {await p.evaluate(async([t,m])=>{save.track=+t;save.mode=m;await startRace();},[track,mode]); await p.waitForTimeout(600); let last=0;
+ // drive the car with the rival logic, skipping drawing between the frames we look at
+ for(const t of times.split(',').map(Number)){await p.evaluate(([dt,ev])=>{G.auto=true;const keys=window.keys;G.skip=true;let n=Math.round(dt*30);for(let i=0;i<n;i++)frame(1/30);if(ev)eval(ev);G.skip=false;for(let i=0;i<2;i++)frame(1/60)},[t-last,process.env.EV||'']); last=t; await p.screenshot({path:`${out}_${t}.png`,timeout:90000}); console.log(t,await p.evaluate(()=>JSON.stringify({st:G.state,v:G.me.v|0,lap:G.me.laps,prog:G.me.prog|0,pos:G.order.indexOf(G.me)+1,calls:renderer.info.render.calls,tris:renderer.info.render.triangles,err:String(G.err||'')})))}}
+await b.close();
